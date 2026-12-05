@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GBao Store — iOS Cert, DNS, Config &amp; Gaming Vault</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Chakra Petch"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090b12',
+            cardbg: '#101524',
+            cardelev: '#161d33',
+            neoncyan: '#00f0ff',
+            neonpurple: '#b45cff',
+            neonpink: '#ff2e93',
+            neonlime: '#39ff88',
+            neonamber: '#ffbe0b',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #090b12;
+      color: #f3f6ff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(0, 240, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(180, 92, 255, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(255, 46, 147, 0.10), transparent 45%);
+      min-height: 100vh;
+    }
+    .font-gaming {
+      font-family: 'Chakra Petch', sans-serif;
+    }
+    .neon-card {
+      background: linear-gradient(155deg, rgba(22, 29, 51, 0.92), rgba(13, 18, 32, 0.96));
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .neon-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 240, 255, 0.65);
+      box-shadow: 0 14px 36px rgba(0, 240, 255, 0.14), 0 0 18px rgba(180, 92, 255, 0.14);
+    }
+    .neon-btn-cyan {
+      background: linear-gradient(90deg, #00f0ff 0%, #38bdf8 50%, #b45cff 100%);
+      color: #060913;
+      font-weight: 800;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+      transition: all 0.2s ease;
+    }
+    .neon-btn-cyan:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 26px rgba(0, 240, 255, 0.6);
+    }
+    .neon-btn-pink {
+      background: linear-gradient(90deg, #ff2e93 0%, #b45cff 100%);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 0 16px rgba(255, 46, 147, 0.32);
+    }
+    .glass-bar {
+      background: rgba(9, 11, 18, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+    }
+    .scroll-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scroll-thin::-webkit-scrollbar-track {
+      background: rgba(16, 21, 36, 0.5);
+    }
+    .scroll-thin::-webkit-scrollbar-thumb {
+      background: rgba(0, 240, 255, 0.35);
+      border-radius: 999px;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(0, 240, 255, 0.35); }
+      50% { box-shadow: 0 0 22px rgba(180, 92, 255, 0.55); }
+    }
+    .glow-pulse {
+      animation: pulseGlow 2.4s infinite;
+    }
+  </style>
+</head>
+<body class="selection:bg-neoncyan selection:text-obsidian">
+
+  <!-- TOP NAVIGATION -->
+  <header class="glass-bar sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <button onclick="switchTab('shop')" class="flex items-center gap-2.5 text-left group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neoncyan via-neonpurple to-neonpink p-[1.5px] glow-pulse">
+          <div class="w-full h-full rounded-[10px] bg-obsidian flex items-center justify-center font-gaming font-bold text-lg text-neoncyan">
+            GB
+          </div>
+        </div>
+        <div>
+          <div class="font-gaming font-bold text-base sm:text-xl tracking-wider flex items-center gap-1.5">
+            <span class="text-white">GBAO</span>
+            <span class="bg-gradient-to-r from-neoncyan via-neonpurple to-neonpink bg-clip-text text-transparent">STORE</span>
+          </div>
+          <p class="text-[10px] sm:text-[11px] text-neoncyan/80 tracking-wide">CERT • DNS • IPA • CONFIG • TOOL</p>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1.5 bg-cardbg/90 p-1 rounded-xl border border-white/10">
+        <button id="nav-shop" onclick="switchTab('shop')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-neoncyan/15 text-neoncyan border border-neoncyan/40">
+          Cửa hàng
+        </button>
+        <button id="nav-vault" onclick="switchTab('vault')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white relative">
+          Kho tải (1 lần)
+          <span id="vault-badge" class="ml-1 px-1.5 py-0.2 text-[10px] rounded-full bg-neonpink text-white font-bold">0</span>
+        </button>
+        <button id="nav-admin" onclick="switchTab('admin')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-neonpurple">
+          Quản trị Admin
+        </button>
+      </nav>
+
+      <!-- Wallet & Auth -->
+      <div class="flex items-center gap-2">
+        <button onclick="openTopupModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cardelev border border-neonlime/40 hover:border-neonlime text-xs sm:text-sm font-bold text-neonlime transition">
+          <span>Ví:</span>
+          <span id="header-balance" class="font-gaming">0đ</span>
+          <span class="ml-0.5 px-1.5 py-0.5 rounded bg-neonlime/20 text-[11px]">+ Nạp</span>
+        </button>
+
+        <div id="auth-area" class="flex items-center gap-1.5"></div>
+      </div>
+    </div>
+
+    <!-- Mobile Sub-nav -->
+    <div class="flex md:hidden border-t border-white/10 bg-obsidian/95 px-2 py-1.5 gap-1.5 justify-around">
+      <button id="mnav-shop" onclick="switchTab('shop')" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-neoncyan/15 text-neoncyan border border-neoncyan/40">
+        Cửa hàng
+      </button>
+      <button id="mnav-vault" onclick="switchTab('vault')" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-slate-300 bg-cardbg">
+        Kho tải (<span id="m-vault-count">0</span>)
+      </button>
+      <button id="mnav-admin" onclick="switchTab('admin')" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-neonpurple bg-cardbg">
+        Admin
+      </button>
+    </div>
+  </header>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed top-20 right-3 sm:right-6 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6">
+
+    <!-- ================= TAB 1: SHOP ================= -->
+    <section id="tab-shop" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-2xl border border-neoncyan/30 bg-gradient-to-r from-[#111936] via-[#1a1338] to-[#102236] p-5 sm:p-8 shadow-2xl">
+        <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-neoncyan/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute right-24 -bottom-16 w-64 h-64 rounded-full bg-neonpurple/20 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neoncyan/15 border border-neoncyan/40 text-neoncyan text-xs font-bold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-neonlime animate-ping"></span>
+              GBAO STORE • NẠP QR DUYỆT TỰ ĐỘNG • LINK TẢI 1 LẦN
+            </div>
+            <h1 class="font-gaming font-bold text-2xl sm:text-4xl lg:text-[42px] leading-tight">
+              KHO <span class="text-neoncyan">CERT • DNS • IPA</span> &amp; <span class="bg-gradient-to-r from-neonpurple to-neonpink bg-clip-text text-transparent">TOOL GAMING</span>
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Chuyển khoản QR có mã định danh riêng từng lệnh (<span class="text-neoncyan font-semibold">GBXXXXX</span>), cộng tiền vào ví ngay khi duyệt và mở khóa file tải xuống <span class="text-neonpink font-semibold">1 lần duy nhất</span> bảo mật tuyệt đối.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button onclick="openTopupModal()" class="neon-btn-cyan px-4 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                <span>Nạp tiền QR ngay</span>
+              </button>
+              <button onclick="quickDemoUser()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition">
+                Test Khách Hàng (+100k ví)
+              </button>
+              <button onclick="openGuideModal(getLocketProduct())" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-neonpurple/20 hover:bg-neonpurple/30 border border-neonpurple/50 text-purple-200 transition">
+                Xem HD cài Locket Gold
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Stats Box -->
+          <div class="grid grid-cols-3 lg:grid-cols-1 gap-2.5 lg:w-64 shrink-0">
+            <div class="rounded-xl bg-obsidian/75 border border-white/10 p-3">
+              <div class="text-[11px] text-slate-400">Sản phẩm hiện có</div>
+              <div id="stat-total-products" class="font-gaming font-bold text-xl text-neoncyan">0</div>
+            </div>
+            <div class="rounded-xl bg-obsidian/75 border border-white/10 p-3">
+              <div class="text-[11px] text-slate-400">Chế độ tải file</div>
+              <div class="font-gaming font-bold text-sm sm:text-base text-neonpink">1 LẦN / ĐƠN</div>
+            </div>
+            <div class="rounded-xl bg-obsidian/75 border border-white/10 p-3">
+              <div class="text-[11px] text-slate-400">Chủ ví nhận QR</div>
+              <div class="font-gaming font-bold text-xs sm:text-sm text-neonlime truncate">LE NGUYEN GIA BAO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="neon-card rounded-2xl p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <div id="category-filters" class="flex items-center gap-1.5 overflow-x-auto scroll-thin pb-1 md:pb-0">
+          <button data-cat="ALL" onclick="setCategory('ALL')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-neoncyan text-obsidian">Tất cả</button>
+          <button data-cat="Cert" onclick="setCategory('Cert')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-cardelev text-slate-300 hover:text-white border border-white/10">Cert</button>
+          <button data-cat="DNS" onclick="setCategory('DNS')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-cardelev text-slate-300 hover:text-white border border-white/10">DNS</button>
+          <button data-cat="IPA" onclick="setCategory('IPA')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-cardelev text-slate-300 hover:text-white border border-white/10">IPA</button>
+          <button data-cat="Config" onclick="setCategory('Config')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-cardelev text-slate-300 hover:text-white border border-white/10">Config</button>
+          <button data-cat="Tool" onclick="setCategory('Tool')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-cardelev text-slate-300 hover:text-white border border-white/10">Tool</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 md:w-auto">
+          <div class="relative flex-1 sm:w-60">
+            <input id="search-input" oninput="renderProducts()" type="text" placeholder="Tìm Cert, Locket, DNS, IPA..." class="w-full pl-3.5 pr-3 py-2 rounded-xl bg-obsidian/90 border border-white/15 focus:border-neoncyan outline-none text-sm text-white placeholder-slate-500" />
+          </div>
+          <select id="price-filter" onchange="renderProducts()" class="px-3 py-2 rounded-xl bg-obsidian/90 border border-white/15 focus:border-neoncyan outline-none text-sm text-slate-200">
+            <option value="ALL">Mọi mức giá</option>
+            <option value="FREE">Miễn phí (0đ)</option>
+            <option value="UNDER_50K">Dưới 50.000đ</option>
+            <option value="50K_TO_150K">50.000đ – 150.000đ</option>
+            <option value="ABOVE_150K">Trên 150.000đ</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ================= TAB 2: VAULT (1-TIME DOWNLOADS) ================= -->
+    <section id="tab-vault" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-gaming font-bold text-2xl text-white">KHO TẢI XUỐNG <span class="text-neonpink">(1 LẦN DUY NHẤT)</span></h2>
+          <p class="text-sm text-slate-400">Mỗi đơn hàng chỉ cho phép tải xuống 1 lần. Sau khi tải xong, link sẽ tự động khóa để bảo vệ file.</p>
+        </div>
+        <button onclick="switchTab('shop')" class="px-4 py-2 rounded-xl bg-cardelev border border-neoncyan/40 text-neoncyan text-sm font-bold hover:bg-neoncyan/10 self-start sm:self-auto">
+          + Mua thêm file
+        </button>
+      </div>
+
+      <div id="vault-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ================= TAB 3: ADMIN PANEL ================= -->
+    <section id="tab-admin" class="hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded bg-neonpurple/20 border border-neonpurple/40 text-neonpurple text-xs font-bold">GBAO ADMIN CONTROL</span>
+          <h2 class="font-gaming font-bold text-2xl sm:text-3xl text-white mt-1">QUẢN TRỊ HỆ THỐNG GBAO STORE</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setAdminSubtab('topups')" id="atab-topups" class="atab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-neoncyan text-obsidian">
+            Duyệt nạp QR (<span id="pending-topup-count">0</span>)
+          </button>
+          <button onclick="setAdminSubtab('upload')" id="atab-upload" class="atab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cardelev text-slate-300 border border-white/10">
+            Đăng file mới
+          </button>
+          <button onclick="setAdminSubtab('products')" id="atab-products" class="atab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cardelev text-slate-300 border border-white/10">
+            Sản phẩm &amp; Doanh thu
+          </button>
+          <button onclick="setAdminSubtab('orders')" id="atab-orders" class="atab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cardelev text-slate-300 border border-white/10">
+            Đơn hàng &amp; Link tải
+          </button>
+        </div>
+      </div>
+
+      <!-- Revenue KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="neon-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Tổng doanh thu bán file</div>
+          <div id="kpi-revenue" class="font-gaming font-bold text-2xl text-neonlime mt-1">0đ</div>
+        </div>
+        <div class="neon-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Tổng nạp QR đã duyệt</div>
+          <div id="kpi-topup-approved" class="font-gaming font-bold text-2xl text-neoncyan mt-1">0đ</div>
+        </div>
+        <div class="neon-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Đơn hàng đã bán</div>
+          <div id="kpi-orders" class="font-gaming font-bold text-2xl text-neonpurple mt-1">0</div>
+        </div>
+        <div class="neon-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Link đã dùng / Còn mở</div>
+          <div id="kpi-links" class="font-gaming font-bold text-xl text-neonpink mt-1">0 / 0</div>
+        </div>
+      </div>
+
+      <!-- ADMIN SUBTAB 1: TOPUPS -->
+      <div id="admin-sub-topups" class="space-y-4">
+        <div class="neon-card rounded-2xl p-5">
+          <h3 class="font-gaming font-bold text-lg text-neoncyan mb-3">DANH SÁCH LỆNH NẠP TIỀN QR (PHÂN BIỆT MÃ GBXXXXX)</h3>
+          <p class="text-xs text-slate-400 mb-4">Khi khách chuyển khoản đúng mã nội dung hiển thị trên mã QR, bạn bấm <span class="text-neonlime font-semibold">Duyệt cộng ví</span> để tiền vào tài khoản khách ngay trên web.</p>
+          <div id="admin-topup-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN SUBTAB 2: UPLOAD NEW FILE -->
+      <div id="admin-sub-upload" class="hidden">
+        <form onsubmit="handleAdminAddProduct(event)" class="neon-card rounded-2xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="md:col-span-2">
+            <h3 class="font-gaming font-bold text-lg text-neonpurple">ĐĂNG FILE LÊN GBAO STORE</h3>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Tên file / Sản phẩm *</label>
+            <input id="up-title" required type="text" placeholder="VD: Cert ESign VIP 1 Năm hoặc DNS Chống Revoke" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-neoncyan outline-none text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Phân loại *</label>
+            <select id="up-category" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-neoncyan outline-none text-sm">
+              <option value="Cert">Cert</option>
+              <option value="DNS">DNS</option>
+              <option value="IPA">IPA</option>
+              <option value="Config">Config</option>
+              <option value="Tool">Tool</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Giá bán (VNĐ — nhập 0 nếu miễn phí) *</label>
+            <input id="up-price" required min="0" step="1000" type="number" value="50000" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-neoncyan outline-none text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Thời hạn / Gói hiển thị</label>
+            <input id="up-duration" type="text" value="Vĩnh viễn" placeholder="VD: Vĩnh viễn, 1 năm, 30 ngày..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-neoncyan outline-none text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Chọn file tải lên (IPA, DNS, Config, Cert, Tool...)</label>
+            <input id="up-file-input" onchange="handleUpFileChange(event)" type="file" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-neoncyan/20 file:text-neoncyan file:font-bold" />
+            <div id="up-file-name" class="text-[11px] text-neoncyan mt-1">Chưa chọn file rời (hoặc điền link bên dưới)</div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Hoặc Link tải file trực tiếp (nếu không đính kèm file)</label>
+            <input id="up-file-url" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-neoncyan outline-none text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Ảnh bìa sản phẩm (Upload ảnh hoặc để mặc định)</label>
+            <input id="up-cover-input" onchange="handleUpCoverChange(event)" accept="image/*" type="file" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-neonpurple/20 file:text-neonpurple file:font-bold" />
+            <img id="up-cover-preview" class="mt-2 h-24 w-40 object-cover rounded-xl border border-white/15 hidden" alt="Preview cover" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Link Video hướng dẫn (YouTube / TikTok / Drive — tùy chọn)</label>
+            <input id="up-video-url" type="url" placeholder="https://youtube.com/watch?v=... hoặc https://tiktok.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-neoncyan outline-none text-sm" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-slate-300 mb-1">Mô tả chi tiết &amp; chức năng *</label>
+            <textarea id="up-desc" required rows="3" placeholder="Mô tả tính năng, phiên bản iOS hỗ trợ, lưu ý cài đặt..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-neoncyan outline-none text-sm"></textarea>
+          </div>
+
+          <div class="md:col-span-2 flex justify-end gap-3">
+            <button type="submit" class="neon-btn-cyan px-6 py-2.5 rounded-xl text-sm">
+              Đăng sản phẩm lên Shop
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ADMIN SUBTAB 3: PRODUCTS & REVENUE -->
+      <div id="admin-sub-products" class="hidden space-y-4">
+        <div class="neon-card rounded-2xl p-5 overflow-x-auto">
+          <h3 class="font-gaming font-bold text-lg text-white mb-4">DANH SÁCH SẢN PHẨM &amp; DOANH THU TỪNG FILE</h3>
+          <table class="w-full text-left text-sm min-w-[640px]">
+            <thead>
+              <tr class="border-b border-white/10 text-slate-400 text-xs">
+                <th class="py-2.5 px-2">Sản phẩm</th>
+                <th class="py-2.5 px-2">Loại</th>
+                <th class="py-2.5 px-2">Giá</th>
+                <th class="py-2.5 px-2">Đã bán</th>
+                <th class="py-2.5 px-2">Doanh thu</th>
+                <th class="py-2.5 px-2 text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="admin-product-rows" class="divide-y divide-white/5"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN SUBTAB 4: ORDERS & 1-TIME LINKS -->
+      <div id="admin-sub-orders" class="hidden space-y-4">
+        <div class="neon-card rounded-2xl p-5 overflow-x-auto">
+          <h3 class="font-gaming font-bold text-lg text-neonpink mb-4">LỊCH SỬ ĐƠN HÀNG &amp; TRẠNG THÁI LINK TẢI 1 LẦN</h3>
+          <table class="w-full text-left text-sm min-w-[680px]">
+            <thead>
+              <tr class="border-b border-white/10 text-slate-400 text-xs">
+                <th class="py-2.5 px-2">Mã đơn</th>
+                <th class="py-2.5 px-2">Khách hàng</th>
+                <th class="py-2.5 px-2">File</th>
+                <th class="py-2.5 px-2">Giá</th>
+                <th class="py-2.5 px-2">Link tải 1 lần</th>
+                <th class="py-2.5 px-2 text-right">Quản lý link</th>
+              </tr>
+            </thead>
+            <tbody id="admin-order-rows" class="divide-y divide-white/5"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= MODAL 1: TOPUP QR ================= -->
+  <div id="topup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 overflow-y-auto">
+    <div class="neon-card rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 relative my-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 class="font-gaming font-bold text-lg text-neoncyan">NẠP TIỀN VÍ GBAO STORE (QR)</h3>
+          <p class="text-xs text-slate-400">Mỗi lệnh có mã riêng để phân biệt khi chuyển khoản</p>
+        </div>
+        <button onclick="closeTopupModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Chọn mức nạp nhanh hoặc nhập số tiền (VNĐ)</label>
+          <div class="grid grid-cols-4 gap-1.5 mb-2">
+            <button type="button" onclick="setTopupAmount(20000)" class="py-1.5 rounded-lg bg-obsidian border border-white/15 hover:border-neoncyan text-xs font-bold">20k</button>
+            <button type="button" onclick="setTopupAmount(50000)" class="py-1.5 rounded-lg bg-obsidian border border-white/15 hover:border-neoncyan text-xs font-bold text-neoncyan">50k</button>
+            <button type="button" onclick="setTopupAmount(100000)" class="py-1.5 rounded-lg bg-obsidian border border-white/15 hover:border-neoncyan text-xs font-bold">100k</button>
+            <button type="button" onclick="setTopupAmount(200000)" class="py-1.5 rounded-lg bg-obsidian border border-white/15 hover:border-neoncyan text-xs font-bold">200k</button>
+          </div>
+          <input id="topup-amount" oninput="updateTopupMemo()" type="number" min="5000" step="1000" value="50000" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-neoncyan/40 outline-none text-sm font-bold text-neonlime" />
+        </div>
+
+        <!-- QR Box -->
+        <div class="rounded-2xl bg-white text-slate-900 p-4 flex flex-col items-center text-center shadow-inner">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-pink-600 mb-2">MoMo • VietQR • Napas 247</div>
+          <img id="qr-image-el" src="" alt="QR LE NGUYEN GIA BAO" class="w-48 h-48 object-contain rounded-xl border border-slate-200" />
+          <div class="mt-2.5 font-extrabold text-sm text-slate-900">LE NGUYEN GIA BAO</div>
+          <div class="text-xs font-semibold text-slate-600">STK / Ví: *******108</div>
+        </div>
+
+        <!-- Unique Order Code -->
+        <div class="rounded-xl bg-obsidian border border-neonamber/50 p-3 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-400">Nội dung chuyển khoản bắt buộc:</span>
+            <button type="button" onclick="copyTopupCode()" class="text-neoncyan font-bold hover:underline">Copy mã</button>
+          </div>
+          <div id="topup-code-display" class="font-gaming font-bold text-base text-neonamber tracking-wider">GB10001</div>
+          <div class="text-[11px] text-slate-400">
+            Số tiền: <span id="topup-amt-text" class="text-white font-bold">50.000đ</span> • Sau khi chuyển, bấm gửi lệnh để Admin duyệt cộng tiền vào ví.
+          </div>
+        </div>
+
+        <button onclick="submitTopupRequest()" class="neon-btn-cyan w-full py-2.5 rounded-xl text-sm">
+          Tôi đã chuyển khoản — Gửi lệnh chờ duyệt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: INSTALL GUIDE & VIDEO ================= -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 overflow-y-auto">
+    <div class="neon-card rounded-2xl max-w-2xl w-full p-5 sm:p-6 space-y-4 relative my-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-neonpurple/20 text-neonpurple">HƯỚNG DẪN CÀI ĐẶT iOS</span>
+          <h3 id="guide-title" class="font-gaming font-bold text-lg text-white mt-1">Hướng dẫn cài đặt Locket Gold</h3>
+        </div>
+        <button onclick="closeGuideModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">✕</button>
+      </div>
+
+      <!-- Video Section -->
+      <div id="guide-video-box" class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-neoncyan">Video hướng dẫn cài đặt</span>
+          <a id="guide-video-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-xs font-bold text-neonpink hover:underline">Mở link video ngoài ↗</a>
+        </div>
+        <div id="guide-video-player" class="rounded-xl overflow-hidden border border-white/15 bg-obsidian aspect-video flex items-center justify-center text-center p-4">
+          <div class="space-y-2 max-w-md">
+            <div class="font-gaming font-bold text-sm text-neoncyan">VIDEO HƯỚNG DẪN TỪ GBAO STORE</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Làm theo 4 bước chuẩn bên dưới trên Safari / iPhone để cài cấu hình &amp; kích hoạt Locket Gold nhanh chóng. Admin cũng có thể dán link video riêng cho từng sản phẩm trong trang Quản trị.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-step Instructions -->
+      <div class="space-y-2.5 text-sm">
+        <div class="p-3 rounded-xl bg-obsidian/90 border border-white/10">
+          <div class="font-bold text-neoncyan text-xs">BƯỚC 1: Tải file cấu hình (.mobileconfig) về máy</div>
+          <p class="text-xs text-slate-300 mt-1">Sau khi thanh toán và tải xuống 1 lần duy nhất trong mục <span class="text-white font-semibold">Kho tải (1 lần)</span>, mở file vừa tải trong ứng dụng <span class="text-white font-semibold">Tệp (Files)</span> hoặc nhấn <span class="text-white font-semibold">Cho phép</span> khi iOS hỏi tải hồ sơ cấu hình.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-obsidian/90 border border-white/10">
+          <div class="font-bold text-neonpurple text-xs">BƯỚC 2: Cài đặt hồ sơ trong Cài đặt iPhone</div>
+          <p class="text-xs text-slate-300 mt-1">Vào <span class="text-white font-semibold">Cài đặt → Đã tải về hồ sơ</span> (hoặc <span class="text-white font-semibold">Cài đặt chung → VPN &amp; Quản lý thiết bị</span>) → chọn hồ sơ <span class="text-neoncyan font-semibold">LocketGold NPC Ultra</span> → bấm <span class="text-white font-semibold">Cài đặt</span> và nhập mật mã thiết bị.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-obsidian/90 border border-white/10">
+          <div class="font-bold text-neonlime text-xs">BƯỚC 3: Bật tin cậy chứng nhận Root CA</div>
+          <p class="text-xs text-slate-300 mt-1">Vào <span class="text-white font-semibold">Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng nhận</span> → gạt <span class="text-neonlime font-semibold">BẬT</span> chứng nhận <span class="text-white font-semibold">Locket Gold Root CA</span>.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-obsidian/90 border border-white/10">
+          <div class="font-bold text-neonpink text-xs">BƯỚC 4: Kiểm tra DNS &amp; mở Locket</div>
+          <p class="text-xs text-slate-300 mt-1">Đảm bảo <span class="text-white font-semibold">Cài đặt → Cài đặt chung → VPN &amp; Quản lý thiết bị → DNS</span> đang chọn đúng cấu hình, sau đó mở app Locket để trải nghiệm các chức năng mới nhất (lưu ý: không bao gồm huy hiệu).</p>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button onclick="closeGuideModal()" class="neon-btn-cyan px-5 py-2 rounded-xl text-sm">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FLOATING SUPPORT WIDGET (AI + ADMIN CHAT) ================= -->
+  <div class="fixed bottom-4 right-4 z-40">
+    <button id="support-fab" onclick="toggleSupportDrawer()" class="neon-btn-pink px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 shadow-2xl">
+      <span class="w-2.5 h-2.5 rounded-full bg-neonlime animate-pulse"></span>
+      <span>Hỗ trợ AI &amp; Admin</span>
+    </button>
+
+    <div id="support-drawer" class="hidden fixed bottom-20 right-3 sm:right-5 w-[calc(100vw-24px)] sm:w-96 max-h-[75vh] flex-col rounded-2xl neon-card overflow-hidden shadow-2xl z-50">
+      <div class="p-3.5 bg-obsidian/95 border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-1.5 bg-cardelev p-1 rounded-xl border border-white/10">
+          <button id="chat-mode-ai" onclick="setChatMode('ai')" class="px-3 py-1 rounded-lg text-xs font-bold bg-neoncyan text-obsidian">
+            AI Hỗ trợ
+          </button>
+          <button id="chat-mode-admin" onclick="setChatMode('admin')" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-300">
+            Chat Admin
+          </button>
+        </div>
+        <button onclick="toggleSupportDrawer()" class="w-7 h-7 rounded-lg bg-white/10 text-xs text-slate-300 hover:text-white">✕</button>
+      </div>
+
+      <div id="chat-messages" class="flex-1 p-3.5 space-y-3 overflow-y-auto scroll-thin text-xs sm:text-sm min-h-[240px]"></div>
+
+      <form onsubmit="handleSendChat(event)" class="p-2.5 bg-obsidian/95 border-t border-white/10 flex gap-2">
+        <input id="chat-input" type="text" placeholder="Hỏi cách cài Locket Gold, nạp QR, link 1 lần..." class="flex-1 px-3 py-2 rounded-xl bg-cardelev border border-white/10 focus:border-neoncyan outline-none text-xs sm:text-sm text-white" />
+        <button type="submit" class="neon-btn-cyan px-3.5 py-2 rounded-xl text-xs font-extrabold">Gửi</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const LOCKET_MOBILECONFIG_B64 = "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCFET0NUWVBFIHBsaXN0IFBVQkxJQyAiLS8vQXBwbGUvL0RURCBQTElTVCAxLjAvL0VOIiAiaHR0cDovL3d3dy5hcHBsZS5jb20vRFREcy9Qcm9wZXJ0eUxpc3QtMS4wLmR0ZCI+CjxwbGlzdCB2ZXJzaW9uPSIxLjAiPgo8ZGljdD4KCTxrZXk+UGF5bG9hZERpc3BsYXlOYW1lPC9rZXk+Cgk8c3RyaW5nPkxvY2tldEdvbGQgTlBDIFVsdHJhPC9zdHJpbmc+Cgk8a2V5PlBheWxvYWREZXNjcmlwdGlvbjwva2V5PgoJPHN0cmluZz5UZWxlZ3JhbSA6IHQubWUvQHNoYXJlX2lvc3M8L3N0cmluZz4KCTxrZXk+UGF5bG9hZElkZW50aWZpZXI8L2tleT4KCTxzdHJpbmc+Y29tLmFuaHR1LmxvY2tldGdvbGQudWx0cmEudmlwLmR1Y2tkbnM8L3N0cmluZz4KCTxrZXk+UGF5bG9hZE9yZ2FuaXphdGlvbjwva2V5PgoJPHN0cmluZz5DaGlsbOKAok1vZDwvc3RyaW5nPgoJPGtleT5QYXlsb2FkUmVtb3ZhbERpc2FsbG93ZWQ8L2tleT4KCTxmYWxzZS8+Cgk8a2V5PlBheWxvYWRUeXBlPC9rZXk+Cgk8c3RyaW5nPkNvbmZpZ3VyYXRpb248L3N0cmluZz4KCTxrZXk+UGF5bG9hZFVVSUQ8L2tleT4KCTxzdHJpbmc+N0MyRTRGOTEtMUI4QS00NTY3LTlBQkMtREVGMDEyMzQ1Njc4PC9zdHJpbmc+Cgk8a2V5PlBheWxvYWRWZXJzaW9uPC9rZXk+Cgk8aW50ZWdlcj4xPC9pbnRlZ2VyPgoJPGtleT5QYXlsb2FkQ29udGVudDwva2V5PgoJPGFycmF5PgoJCTxkaWN0PgoJCQk8a2V5PlBheWxvYWRUeXBlPC9rZXk+CgkJCTxzdHJpbmc+Y29tLmFwcGxlLmRuc1NldHRpbmdzLm1hbmFnZWQ8L3N0cmluZz4KCQkJPGtleT5QYXlsb2FkVmVyc2lvbjwva2V5PgoJCQk8aW50ZWdlcj4xPC9pbnRlZ2VyPgoJCQk8a2V5PlBheWxvYWRJZGVudGlmaWVyPC9rZXk+CgkJCTxzdHJpbmc+Y29tLmFuaHR1LmxvY2tldGdvbGQudWx0cmEudmlwLmRvaDwvc3RyaW5nPgoJCQk8a2V5PlBheWxvYWRVVUlEPC9rZXk+CgkJCTxzdHJpbmc+M0Q4RTJBMTUtNkM0Ri00RTkwLUIxMjMtNTY3ODlBQkNERUYwPC9zdHJpbmc+CgkJCTxrZXk+UGF5bG9hZERpc3BsYXlOYW1lPC9rZXk+CgkJCTxzdHJpbmc+VklQIEROUyBFbmdpbmUgKDQ4IERvbWFpbnMpPC9zdHJpbmc+CgkJCTxrZXk+UGF5bG9hZERlc2NyaXB0aW9uPC9rZXk+CgkJCTxzdHJpbmc+U3BsaXQgRE5TIFNpbmdhcG9yZTsgdOG7sSBuaOG6rW4gZGnhu4duIEFQSSBTcG90aWZ5IHRoZW8gdsO5bmcuIMSQxINuZyBuaOG6rXAsIGvhur90IG7hu5FpIHRoaeG6v3QgYuG7iyB2w6AgQ0ROIMOibSB0aGFuaCBkw7luZyDEkeG7i2EgY2jhu4kgbcOheSBjaOG7pyBn4buRYy48L3N0cmluZz4KCQkJPGtleT5ETlNTZXR0aW5nczwva2V5PgoJCQk8ZGljdD4KCQkJCTxrZXk+RE5TUHJvdG9jb2w8L2tleT4KCQkJCTxzdHJpbmc+SFRUUFM8L3N0cmluZz4KCQkJCTxrZXk+U2VydmVyVVJMPC9rZXk+CgkJCQk8c3RyaW5nPmh0dHBzOi8vbmd1eWVubmdvY2FuaHR1LmR1Y2tkbnMub3JnL2Rucy1xdWVyeTwvc3RyaW5nPgoJCQkJPGtleT5TdXBwbGVtZW50YWxNYXRjaERvbWFpbnM8L2tleT4KCQkJCTxhcnJheT4KCQkJCQk8c3RyaW5nPnJldmVudWVjYXQuY29tPC9zdHJpbmc+CgkJCQkJPHN0cmluZz5yYy1iYWNrdXAuY29tPC9zdHJpbmc+CgkJCQkJPHN0cmluZz5maXJlYmFzZXJlbW90ZWNvbmZpZy5nb29nbGVhcGlzLmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+ZmlyZWJhc2VyZW1vdGVjb25maWdyZWFsdGltZS5nb29nbGVhcGlzLmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+dXMtY2VudHJhbDEtbG9ja2V0LTQyNTJhLmNsb3VkZnVuY3Rpb25zLm5ldDwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+eW91dHViZWkuZ29vZ2xlYXBpcy5jb208L3N0cmluZz4KCQkJCQk8c3RyaW5nPmdvb2dsZXZpZGVvLmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+ZmlyZWJhc2Vsb2dnaW5nLmdvb2dsZWFwaXMuY29tPC9zdHJpbmc+CgkJCQkJPHN0cmluZz5maXJlYmFzZWxvZ2dpbmctcGEuZ29vZ2xlYXBpcy5jb208L3N0cmluZz4KCQkJCQk8c3RyaW5nPmdvb2dsZXN5bmRpY2F0aW9uLmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+ZG91YmxlY2xpY2submV0PC9zdHJpbmc+CgkJCQkJPHN0cmluZz5nb29nbGVhZHNlcnZpY2VzLmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+YWRzZXJ2aWNlLmdvb2dsZS5jb208L3N0cmluZz4KCQkJCQk8c3RyaW5nPjJtZG4ubmV0PC9zdHJpbmc+CgkJCQkJPHN0cmluZz5wYWdlYWQubC5nb29nbGUuY29tPC9zdHJpbmc+CgkJCQkJPHN0cmluZz5hZG1vYi5jb208L3N0cmluZz4KCQkJCQk8c3RyaW5nPmltYXNkay5nb29nbGVhcGlzLmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+YWRzLnlvdXR1YmUuY29tPC9zdHJpbmc+CgkJCQkJPHN0cmluZz5hZC55b3V0dWJlLmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+c3BvdGlmeS5jb208L3N0cmluZz4KCQkJCQk8c3RyaW5nPmFkc2VydmljZS5nb29nbGUuY29tLnZuPC9zdHJpbmc+CgkJCQkJPHN0cmluZz5hZHMuZmFjZWJvb2suY29tPC9zdHJpbmc+CgkJCQkJPHN0cmluZz5waXhlbC5mYWNlYm9vay5jb208L3N0cmluZz4KCQkJCQk8c3RyaW5nPnVuaXR5YWRzLnVuaXR5M2QuY29tPC9zdHJpbmc+CgkJCQkJPHN0cmluZz5hZHMudW5pdHkzZC5jb208L3N0cmluZz4KCQkJCQk8c3RyaW5nPmFwcGxvdmluLmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+YXBwbHZuLmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+aXJvbnNyYy5jb208L3N0cmluZz4KCQkJCQk8c3RyaW5nPnN1cGVyc29uaWNhZHMuY29tPC9zdHJpbmc+CgkJCQkJPHN0cmluZz52dW5nbGUuY29tPC9zdHJpbmc+CgkJCQkJPHN0cmluZz5saWZ0b2ZmLmlvPC9zdHJpbmc+CgkJCQkJPHN0cmluZz5jaGFydGJvb3N0LmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+aW5tb2JpLmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+bWludGVncmFsLmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+cmF5anVtcC5jb208L3N0cmluZz4KCQkJCQk8c3RyaW5nPm1vYnZpc3RhLmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+YWRjb2xvbnkuY29tPC9zdHJpbmc+CgkJCQkJPHN0cmluZz5kaWdpdGFsdHVyYmluZS5jb208L3N0cmluZz4KCQkJCQk8c3RyaW5nPm1vcHViLmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+ZnliZXIuY29tPC9zdHJpbmc+CgkJCQkJPHN0cmluZz5pbm5lci1hY3RpdmUubW9iaTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+c21hYXRvLmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+c21hYXRvLm5ldDwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+dGFwam95LmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+cGFuZ2xlZ2xvYmFsLmNvbTwvc3RyaW5nPgoJCQkJCTxzdHJpbmc+cGdsc3RhdHAtdG91dGlhby5jb208L3N0cmluZz4KCQkJCQk8c3RyaW5nPmFtYXpvbi1hZHN5c3RlbS5jb208L3N0cmluZz4KCQkJCQk8c3RyaW5nPmxvY2tldGNhbWVyYS5jb208L3N0cmluZz4KCQkJCTwvYXJyYXk+CgkJCTwvZGljdD4KCQkJPGtleT5PbkRlbWFuZFJ1bGVzPC9rZXk+CgkJCTxhcnJheT4KCQkJCTxkaWN0PgoJCQkJCTxrZXk+QWN0aW9uPC9rZXk+CgkJCQkJPHN0cmluZz5Db25uZWN0PC9zdHJpbmc+CgkJCQk8L2RpY3Q+CgkJCTwvYXJyYXk+CgkJPC9kaWN0PgoJCTxkaWN0PgoJCQk8a2V5PlBheWxvYWRUeXBlPC9rZXk+CgkJCTxzdHJpbmc+Y29tLmFwcGxlLnNlY3VyaXR5LnJvb3Q8L3N0cmluZz4KCQkJPGtleT5QYXlsb2FkVmVyc2lvbjwva2V5PgoJCQk8aW50ZWdlcj4xPC9pbnRlZ2VyPgoJCQk8a2V5PlBheWxvYWRJZGVudGlmaWVyPC9rZXk+CgkJCTxzdHJpbmc+Y29tLmFuaHR1LmxvY2tldGdvbGQudWx0cmEudmlwLmNhPC9zdHJpbmc+CgkJCTxrZXk+UGF5bG9hZFVVSUQ8L2tleT4KCQkJPHN0cmluZz44RjRDMkIxQS02RDNFLTRBOTAtOUMxNy0yQjVFN0EwRDRGNjE8L3N0cmluZz4KCQkJPGtleT5QYXlsb2FkRGlzcGxheU5hbWU8L2tleT4KCQkJPHN0cmluZz5Mb2NrZXQgR29sZCBSb290IENBPC9zdHJpbmc+CgkJCTxrZXk+UGF5bG9hZERlc2NyaXB0aW9uPC9rZXk+CgkJCTxzdHJpbmc+VsOgbyBDw6BpIMSR4bq3dCAmZ3Q7IEPDoGkgxJHhurd0IGNodW5nICZndDsgR2nhu5tpIHRoaeG7h3UgJmd0OyBDw6BpIMSR4bq3dCB0aW4gY+G6rXkgY2jhu6luZyBuaOG6rW4gdsOgIGLhuq10IHhhbmggTG9ja2V0IEdvbGQgUm9vdCBDQS48L3N0cmluZz4KCQkJPGtleT5QYXlsb2FkQ29udGVudDwva2V5PgoJCQk8ZGF0YT4KCQkJTUlJR0h6Q0NCQWVnQXdJQkFnSVVBTHpBSTN0WGF3S2FCV2Rzc3VEMFVhRUVxQll3RFFZSgoJCQlLb1pJaHZjTkFRRUxCUUF3Z1pZeEN6QUpCZ05WQkFZVEFsWk9NUkl3RUFZRFZRUUlEQWxJCgkJCWIwTm9hVTFwYm1neEVqQVFCZ05WQkFjTUNVaHZRMmhwVFdsdWFERWhNQjhHQTFVRUNnd1kKCQkJUzJGNlpVeEJRaUJUZFhCeVpXMWxJRk5sWTNWeWFYUjVNUll3RkFZRFZRUUxEQTFCY0hCcwoJCQlaU0JTYjI5MElFTkJNU1F3SWdZRFZRUUREQnRMWVhwbFRFRkNJRXh2WTJ0bGRDQkhiMnhrCgkJCUlGSnZiM1FnUTBFd0hoY05Nall4TVRJM01qQTFOREEyV2hjTk16WXhNVEkwTWpBMU5EQTIKCQkJV2pDQmxqRUxNQWtHQTFVRUJoTUNWazR4RWpBUUJnTlZCQWdNQ1VodlEyaHBUV2x1YURFUwoJCQlNQkFHQTFVRUJ3d0pTRzlEYUdsTmFXNW9NU0V3SHdZRFZRUUtEQmhMWVhwbFRFRkNJRk4xCgkJCWNISmxiV1VnVTJWamRYSnBkSGt4RmpBVUJnTlZCQXNNRFVGd2NHeGxJRkp2YjNRZ1EwRXgKCQkJSkRBaUJnTlZCQU1NRzB0aGVtVk1RVUlnVEc5amEyVjBJRWR2YkdRZ1VtOXZkQ0JEUVRDQwoJCQlBaUl3RFFZSktvWklodmNOQVFFQkJRQURnZ0lQQURDQ0Fnb0NnZ0lCQU5Yd09yZE1tQXd4CgkJCXc2TWJKdXoxK2RZdU1nVFVXbnFVU3Q3M0pITTRXbWZBeHJEaVBISkl4YTRxWVBxNkZrRDcKCQkJZmdRelBuU3ZDc0JQYTRVcHNmSjFreGZPdzlVZVlCclNqT3gxQWh6SlRaM1FhU08rK0FhLwoJCQl4eWxkRng2bkNsK2NpNEpVTTBuUDl2SFFIaDl0c1dEczB5dFpLZmpBdi9UcXo0bVp1MjZ2CgkJCVJwajZ4Yy9zWDhaS3RISGRjMDl2dmI3VEExaEwyWFk5cDlZYXR6THN6YlVZYTBGbFFiYXcKCQkJQy82OER1c3ZWSUF5MmxjcDdSajBZOWhvWmd1aW1RenJXV2Y4UE9kSzFBMS94Y09lYmVQdQoJCQlwaXFmZ1NBQ0cyMjc2UzFFMDY3OEZ5RmUvL01IRnZucUUrSSt2T3M3a25OZW5zNHJ4VUZUCgkJCU9NeGRvb0JOM2dtNGZWMDFNQkIrRTZRVUU1SjNlb0NPa0VZYkhqbXpkZkt4YmFSTWcwcjIKCQkJNllYQ0FZejB3VnZHc2l5aW8rZEFXZlNlOUlyckg4cGFxM2sxTmZXNkxaYk1yOE1EUjc2SwoJCQl2anRUMzd5WVZpZkF6VlRycHRFVHpmWVZJWW1VUUFwT3dIcUI0LzlEaG9mYnN3bmYzSE13CgkJCU1PM1BQUHFmZXdEN05OVVQzVGcwZFVzOGVUY3lsbVlkdmJhNUFsd2R0M0tSanExNTZ0U3AKCQkJcTNnUFZWNmxvdXZJSjdTUWRiam5aV1VhQkJ4TUt2VlU3UGVra3BIKzF2Mit6KzU5N2FSQwoJCQlWdmQ2TVczdE1EaGRNUUJuS0dnWlRmdk9GQnhXZVFJV1RoYXY3Nm5nQkdmNkJoT0NoVFBzCgkJCTdhTDFVSTM5M2pqM2ZRdUVUMDhLUXBySnZ3bDhmUU9ub1cwbnE4UHhVZVhxdHRHN0FnTUIKCQkJQUFHall6QmhNQjBHQTFVZERnUVdCQlRVckYrMHhnendzcGFoWHp0OGNCZWhvQ3hiMURBZgoJCQlCZ05WSFNNRUdEQVdnQlRVckYrMHhnendzcGFoWHp0OGNCZWhvQ3hiMURBUEJnTlZIUk1CCgkJCUFmOEVCVEFEQVFIL01BNEdBMVVkRHdFQi93UUVBd0lCaGpBTkJna3Foa2lHOXcwQkFRc0YKCQkJQUFPQ0FnRUFwRzV4QUgvNkQ3YWprY3F5SDFHQzNzOVFUdm9sOWVpSEdJQ3Q4dFNTTTluWgoJCQlUeER3RHIxTkNWaXJTd3FHeDNzT1FrT2dxWFFBY0sxbXhna0JnZEVQVlhRKzZ1WHZ5dG1ICgkJCWFHNXV4U1ZMN3BDMjAzMkIxNklBQ1BUQ0dQSTN2TVlJeU5iYzNUVDFIYllhZkpxQ3JQSlQKCQkJWXMzU3l5cUFoNlA0ZXBNcWJPdEk3MkRhWUN1RUtmNGlENXlRRU1LbUhUTkRhWTZxWXk1ZwoJCQlaS0oySEJVVmZRTGo4ckZwZjBTU0dWMUJCK1p2QVoyQjVNYlE3WU5ZblEvQVdWMVphWTU2CgkJCTFWODZhb3VMQ0NMVUJoV1FjczNOTjlFeHFjcS9XRXRMSHlyRDNBd1BBVFEwOXg0UEV2QWwKCQkJL1k3WG15TExQcUNoRmx2QmNsZFEzbitJRXRvSXVkVmJlTHl5NHZrbERjN2JMWVh3T2JDNgoJCQlUeDFEVFBOc1VLMldSWEo4NXVna0lLeitXdnFtTlkyT0psWDJTYVR1RTNIL3E1blBMS0F1CgkJCURYWUNHY3BVaEJ1R2Yvdk0yOERvUDVUTm5NelpPcTduZVVTUysrdW1uSDlhTVNDSS9kSFEKCQkJWmxyVFlyR3htY0x0dmlMWDZST0lHT0swTDg3eUtzcktadlhsQXR4R1ZRU2tBZ2pJL1JaZwoJCQlRQTd1bVIvSTh3Tkh2ZlJoSUd5SE1jMGhpVVJlU2FsL2ZoZmw1akJnQVVPRHgwb0RTMFFiCgkJCWM3enNFd3hOTXFXNnp4WURkNjRSZXM1QUx2OGpGb1ExTTdDaWRoU0xhMFA2dkZLVk4yQk8KCQkJaHd0YWlSN0dXODk5bXRSZWRxTkt4VXNmUmhPV09rRjdsaVVhQWswK3IrUEo0RHkxWjdoeAoJCQlDNXNaQytxMUViQ2hRTjA9CgkJCTwvZGF0YT4KCQk8L2RpY3Q+Cgk8L2FycmF5Pgo8L2RpY3Q+CjwvcGxpc3Q+Cg==";
+    const DEFAULT_COVER_LOCKET = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0b1024"/>
+            <stop offset="55%" stop-color="#211142"/>
+            <stop offset="100%" stop-color="#092438"/>
+          </linearGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ffd166"/>
+            <stop offset="50%" stop-color="#ffbe0b"/>
+            <stop offset="100%" stop-color="#00f0ff"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="450" fill="url(#bg)"/>
+        <circle cx="650" cy="95" r="140" fill="#00f0ff" opacity="0.12"/>
+        <circle cx="150" cy="380" r="160" fill="#ff2e93" opacity="0.14"/>
+        <rect x="36" y="36" width="728" height="378" rx="24" fill="none" stroke="#00f0ff" stroke-opacity="0.35" stroke-width="2"/>
+        <rect x="64" y="68" width="175" height="34" rx="10" fill="#ffbe0b" fill-opacity="0.18" stroke="#ffbe0b"/>
+        <text x="151" y="90" fill="#ffbe0b" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">CERT • VĨNH VIỄN</text>
+        <text x="64" y="165" fill="#ffffff" font-family="sans-serif" font-size="44" font-weight="800">LOCKET GOLD</text>
+        <text x="64" y="218" fill="url(#gold)" font-family="sans-serif" font-size="30" font-weight="800">NPC ULTRA • FULL CHỨC NĂNG</text>
+        <text x="64" y="268" fill="#cbd5e1" font-family="sans-serif" font-size="20">Mở khóa tính năng mới nhất • Trừ huy hiệu • 50.000đ</text>
+        <rect x="64" y="308" width="250" height="42" rx="12" fill="#00f0ff" fill-opacity="0.14" stroke="#00f0ff"/>
+        <text x="189" y="334" fill="#00f0ff" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">GBAO STORE • LINK 1 LẦN</text>
+      </svg>
+    `);
+
+    const STORAGE_KEY = "GBAO_STORE_STATE_V1";
+
+    function nowTimeStr() {
+      return new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function createInitialState() {
+      return {
+        user: {
+          name: "Khách GBao",
+          email: "khach.gbao@gmail.com",
+          provider: "Google",
+          role: "user",
+          balance: 0
+        },
+        activeCategory: "ALL",
+        adminSubtab: "topups",
+        chatMode: "ai",
+        nextTopupSeq: 10002,
+        products: [
+          {
+            id: "prod-locket-gold-cert",
+            title: "Cert Locket Gold (LocketGold NPC Ultra)",
+            category: "Cert",
+            price: 50000,
+            duration: "Vĩnh viễn",
+            desc: "Hiện full chức năng mới nhất [trừ huy hiệu]. Kèm cấu hình VIP DNS Engine & Root CA cho iPhone.",
+            cover: DEFAULT_COVER_LOCKET,
+            fileName: "LocketGold_NPC_Ultra_GBaoStore.mobileconfig",
+            fileB64: LOCKET_MOBILECONFIG_B64,
+            fileUrl: "",
+            videoUrl: "",
+            soldCount: 0,
+            revenue: 0
+          }
+        ],
+        topups: [
+          {
+            id: "TP-10001",
+            code: "GB10001",
+            userEmail: "khach.gbao@gmail.com",
+            userName: "Khách GBao",
+            amount: 50000,
+            status: "pending",
+            createdAt: "Hôm nay"
+          }
+        ],
+        orders: [],
+        aiMessages: [
+          {
+            sender: "ai",
+            text: "Chào bạn! Mình là Trợ lý AI của GBao Store. Bạn cần hỗ trợ nạp QR (mã GBXXXXX), mua Cert Locket Gold 50k vĩnh viễn, hoặc cách cài đặt trên iPhone?"
+          }
+        ],
+        adminMessages: [
+          {
+            sender: "admin",
+            text: "Xin chào! Đây là kênh chat trực tiếp với Admin GBao Store (LE NGUYEN GIA BAO). Bạn cần duyệt nạp QR hay hỗ trợ file vui lòng nhắn tại đây nhé."
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let pendingUploadFileB64 = "";
+    let pendingUploadFileName = "";
+    let pendingUploadCoverDataUrl = "";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        return { ...createInitialState(), ...parsed };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("Bộ nhớ trình duyệt đầy, một số dữ liệu lớn tạm giữ trên phiên hiện tại.", "warn");
+      }
+    }
+
+    function formatVND(num) {
+      return Number(num || 0).toLocaleString("vi-VN") + "đ";
+    }
+
+    function showToast(msg, type = "info") {
+      const colors = {
+        info: "border-neoncyan text-neoncyan",
+        success: "border-neonlime text-neonlime",
+        warn: "border-neonamber text-neonamber",
+        error: "border-neonpink text-neonpink"
+      };
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto rounded-xl bg-cardelev/95 border ${colors[type] || colors.info} px-4 py-3 text-xs sm:text-sm font-semibold shadow-xl backdrop-blur-md`;
+      el.textContent = msg;
+      document.getElementById("toast-container").appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function getLocketProduct() {
+      return state.products.find(p => p.id === "prod-locket-gold-cert") || state.products[0];
+    }
+
+    function signInGoogle() {
+      const inputEmail = prompt("Nhập email Google của bạn để đăng nhập GBao Store:", state.user.email || "user.gbao@gmail.com");
+      if (!inputEmail) return;
+      const cleanEmail = inputEmail.trim();
+      const namePart = cleanEmail.split("@")[0].replace(/[._]/g, " ");
+      const formattedName = namePart.replace(/\w/g, c => c.toUpperCase()) || "Google Member";
+      state.user = {
+        ...state.user,
+        name: formattedName,
+        email: cleanEmail,
+        provider: "Google",
+        role: cleanEmail.toLowerCase().includes("admin") || cleanEmail.toLowerCase().includes("gbao") ? "admin" : "user"
+      };
+      saveState();
+      renderAll();
+      showToast(`Đã đăng nhập Google: ${state.user.name}`, "success");
+    }
+
+    function quickDemoUser() {
+      state.user = {
+        name: "Khách Demo",
+        email: "demo.customer@gmail.com",
+        provider: "Google",
+        role: "user",
+        balance: state.user.balance + 100000
+      };
+      saveState();
+      renderAll();
+      showToast("Đã kích hoạt Khách Hàng Demo & cộng +100.000đ vào ví!", "success");
+    }
+
+    function toggleRoleDemo() {
+      state.user.role = state.user.role === "admin" ? "user" : "admin";
+      saveState();
+      renderAll();
+      showToast(state.user.role === "admin" ? "Đã chuyển sang quyền Admin GBao Store" : "Đã chuyển sang chế độ Khách hàng", "info");
+    }
+
+    function renderAuthArea() {
+      const el = document.getElementById("auth-area");
+      const isAdmin = state.user.role === "admin";
+      el.innerHTML = `
+        <button onclick="signInGoogle()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-extrabold flex items-center gap-1.5 shadow">
+          <span>G</span>
+          <span class="hidden sm:inline">${state.user.name}</span>
+          <span class="sm:hidden">Google</span>
+        </button>
+        <button onclick="toggleRoleDemo()" title="Chuyển nhanh quyền Khách / Admin" class="px-2.5 py-1.5 rounded-xl bg-cardelev border ${isAdmin ? 'border-neonpurple text-neonpurple' : 'border-white/15 text-slate-300'} text-[11px] font-bold">
+          ${isAdmin ? 'ADMIN' : 'USER'}
+        </button>
+      `;
+    }
+
+    function switchTab(tab) {
+      ["shop", "vault", "admin"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (navBtn) {
+          navBtn.className = t === tab
+            ? "nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-neoncyan/15 text-neoncyan border border-neoncyan/40"
+            : "nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white";
+        }
+        const mBtn = document.getElementById(`mnav-${t}`);
+        if (mBtn) {
+          mBtn.className = t === tab
+            ? "flex-1 py-1.5 rounded-lg text-xs font-bold bg-neoncyan/15 text-neoncyan border border-neoncyan/40"
+            : "flex-1 py-1.5 rounded-lg text-xs font-bold text-slate-300 bg-cardbg";
+        }
+      });
+      renderAll();
+    }
+
+    function setCategory(cat) {
+      state.activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? "cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-neoncyan text-obsidian"
+          : "cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-cardelev text-slate-300 hover:text-white border border-white/10";
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const q = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+      const pf = document.getElementById("price-filter")?.value || "ALL";
+
+      const filtered = state.products.filter(p => {
+        const matchCat = state.activeCategory === "ALL" || p.category === state.activeCategory;
+        const matchText = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        let matchPrice = true;
+        if (pf === "FREE") matchPrice = p.price === 0;
+        else if (pf === "UNDER_50K") matchPrice = p.price > 0 && p.price < 50000;
+        else if (pf === "50K_TO_150K") matchPrice = p.price >= 50000 && p.price <= 150000;
+        else if (pf === "ABOVE_150K") matchPrice = p.price > 150000;
+        return matchCat && matchText && matchPrice;
+      });
+
+      document.getElementById("stat-total-products").textContent = state.products.length;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full neon-card rounded-2xl p-8 text-center text-slate-400">Không tìm thấy file phù hợp với bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const ownedOrder = state.orders.find(o => o.productId === p.id && o.buyerEmail === state.user.email);
+        return `
+          <div class="neon-card rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-video bg-obsidian overflow-hidden">
+                <img src="${p.cover || DEFAULT_COVER_LOCKET}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover" />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-obsidian/85 border border-neoncyan/40 text-neoncyan text-[11px] font-extrabold">
+                  ${escapeHtml(p.category)}
+                </span>
+                ${p.duration ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg bg-neonamber/20 border border-neonamber/50 text-neonamber text-[11px] font-bold">${escapeHtml(p.duration)}</span>` : ""}
+              </div>
+              <div class="p-4 space-y-2">
+                <h3 class="font-gaming font-bold text-base sm:text-lg text-white leading-snug">${escapeHtml(p.title)}</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(p.desc)}</p>
+                <div class="text-[11px] text-slate-400 pt-1">
+                  File: <span class="text-slate-200 font-semibold">${escapeHtml(p.fileName || "file-gbao.zip")}</span> • Tải <span class="text-neonpink font-bold">1 lần/đơn</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 pt-2 border-t border-white/10 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-400">Giá bán:</span>
+                <span class="font-gaming font-bold text-lg text-neonlime">${p.price === 0 ? "MIỄN PHÍ" : formatVND(p.price)}</span>
+              </div>
+              <div class="flex gap-2">
+                ${ownedOrder
+                  ? `<button onclick="switchTab('vault')" class="flex-1 py-2 px-3 rounded-xl bg-neonlime/20 border border-neonlime text-neonlime text-xs font-extrabold">Đã mua → Vào Kho tải</button>`
+                  : `<button onclick="buyProduct('${p.id}')" class="flex-1 neon-btn-cyan py-2 px-3 rounded-xl text-xs">${p.price === 0 ? "Nhận file miễn phí" : "Mua ngay"}</button>`
+                }
+                <button onclick="openGuideById('${p.id}')" class="px-3 py-2 rounded-xl bg-cardelev hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200">
+                  HD cài đặt
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buyProduct(productId) {
+      const p = state.products.find(item => item.id === productId);
+      if (!p) return;
+
+      if (state.user.balance < p.price) {
+        showToast(`Số dư ví thiếu ${formatVND(p.price - state.user.balance)}. Hãy nạp QR trước nhé!`, "warn");
+        openTopupModal(p.price);
+        return;
+      }
+
+      state.user.balance -= p.price;
+      p.soldCount = (p.soldCount || 0) + 1;
+      p.revenue = (p.revenue || 0) + p.price;
+
+      const orderId = "DH-" + Math.floor(10000 + Math.random() * 90000);
+      const token = "TKN-" + Math.random().toString(36).substring(2, 9).toUpperCase();
+
+      state.orders.unshift({
+        id: orderId,
+        token,
+        productId: p.id,
+        productTitle: p.title,
+        fileName: p.fileName || "file-gbao.zip",
+        fileB64: p.fileB64 || "",
+        fileUrl: p.fileUrl || "",
+        price: p.price,
+        buyerName: state.user.name,
+        buyerEmail: state.user.email,
+        downloaded: false,
+        revoked: false,
+        createdAt: nowTimeStr()
+      });
+
+      saveState();
+      renderAll();
+      showToast(`Mua thành công "${p.title}"! Link tải 1 lần đã mở trong Kho tải.`, "success");
+      switchTab("vault");
+    }
+
+    function renderVault() {
+      const container = document.getElementById("vault-list");
+      const myOrders = state.orders.filter(o => o.buyerEmail === state.user.email);
+      const activeCount = myOrders.filter(o => !o.downloaded && !o.revoked).length;
+
+      document.getElementById("vault-badge").textContent = activeCount;
+      document.getElementById("m-vault-count").textContent = activeCount;
+
+      if (!myOrders.length) {
+        container.innerHTML = `<div class="col-span-full neon-card rounded-2xl p-8 text-center text-slate-400">Bạn chưa có đơn hàng nào. Hãy chọn file ở Cửa hàng để mua và nhận link tải 1 lần.</div>`;
+        return;
+      }
+
+      container.innerHTML = myOrders.map(o => {
+        const isLocked = o.downloaded || o.revoked;
+        return `
+          <div class="neon-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-gaming font-bold text-neoncyan">${o.id}</span>
+                <span class="px-2 py-0.5 rounded-full font-bold ${isLocked ? 'bg-neonpink/20 text-neonpink' : 'bg-neonlime/20 text-neonlime'}">
+                  ${o.revoked ? 'Đã khóa bởi Admin' : (o.downloaded ? 'Đã tải 1/1 (Đã khóa)' : 'Còn 1 lượt tải')}
+                </span>
+              </div>
+              <h3 class="font-gaming font-bold text-base text-white">${escapeHtml(o.productTitle)}</h3>
+              <p class="text-xs text-slate-400">Tên file: <span class="text-slate-200">${escapeHtml(o.fileName)}</span> • Token: <span class="font-mono text-neonpurple">${o.token}</span></p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              ${!isLocked
+                ? `<button onclick="triggerOneTimeDownload('${o.id}')" class="neon-btn-cyan flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm">Tải xuống ngay (1 lần duy nhất)</button>`
+                : `<button disabled class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-500 border border-white/10 cursor-not-allowed">Link đã hết lượt tải (Đã khóa)</button>`
+              }
+              <button onclick="openGuideById('${o.productId}')" class="px-3 py-2.5 rounded-xl bg-cardelev border border-white/15 text-xs font-bold text-slate-200">HD</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function triggerOneTimeDownload(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order || order.downloaded || order.revoked) {
+        showToast("Link tải này đã được sử dụng hoặc đã khóa!", "error");
+        return;
+      }
+
+      order.downloaded = true;
+      order.downloadedAt = nowTimeStr();
+      saveState();
+      renderAll();
+
+      if (order.fileB64) {
+        const binaryStr = atob(order.fileB64);
+        const len = binaryStr.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) bytes[i] = binaryStr.charCodeAt(i);
+        const blob = new Blob([bytes], { type: "application/octet-stream" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = order.fileName || "gbao-file.mobileconfig";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast(`Đang tải "${order.fileName}". Link đã tự động khóa sau 1 lần mở!`, "success");
+      } else if (order.fileUrl) {
+        window.open(order.fileUrl, "_blank", "noopener,noreferrer");
+        showToast("Đã mở link tải (1/1 lượt). Link đã tự động khóa!", "success");
+      } else {
+        showToast("Đã ghi nhận lượt tải 1/1 cho đơn hàng này.", "info");
+      }
+    }
+
+    function openTopupModal(presetAmount) {
+      if (presetAmount) {
+        document.getElementById("topup-amount").value = presetAmount;
+      }
+      updateTopupMemo();
+      const modal = document.getElementById("topup-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeTopupModal() {
+      const modal = document.getElementById("topup-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function setTopupAmount(val) {
+      document.getElementById("topup-amount").value = val;
+      updateTopupMemo();
+    }
+
+    function updateTopupMemo() {
+      const amt = Number(document.getElementById("topup-amount").value || 0);
+      const code = "GB" + state.nextTopupSeq;
+      document.getElementById("topup-code-display").textContent = code;
+      document.getElementById("topup-amt-text").textContent = formatVND(amt);
+    }
+
+    function copyTopupCode() {
+      const code = document.getElementById("topup-code-display").textContent;
+      navigator.clipboard?.writeText(code);
+      showToast(`Đã sao chép mã chuyển khoản: ${code}`, "info");
+    }
+
+    function submitTopupRequest() {
+      const amt = Number(document.getElementById("topup-amount").value || 0);
+      if (amt < 5000) {
+        showToast("Số tiền nạp tối thiểu là 5.000đ", "warn");
+        return;
+      }
+      const code = "GB" + state.nextTopupSeq;
+      state.nextTopupSeq += 1;
+
+      state.topups.unshift({
+        id: "TP-" + Date.now().toString().slice(-5),
+        code,
+        userEmail: state.user.email,
+        userName: state.user.name,
+        amount: amt,
+        status: "pending",
+        createdAt: nowTimeStr()
+      });
+
+      saveState();
+      renderAll();
+      closeTopupModal();
+      showToast(`Đã gửi lệnh nạp ${formatVND(amt)} (Mã ${code}). Vào mục Admin để duyệt cộng tiền ngay!`, "success");
+    }
+
+    function setAdminSubtab(sub) {
+      state.adminSubtab = sub;
+      ["topups", "upload", "products", "orders"].forEach(s => {
+        document.getElementById(`admin-sub-${s}`).classList.toggle("hidden", s !== sub);
+        const btn = document.getElementById(`atab-${s}`);
+        if (btn) {
+          btn.className = s === sub
+            ? "atab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-neoncyan text-obsidian"
+            : "atab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cardelev text-slate-300 border border-white/10";
+        }
+      });
+      renderAdmin();
+    }
+
+    function approveTopup(topupId) {
+      const tp = state.topups.find(t => t.id === topupId);
+      if (!tp || tp.status !== "pending") return;
+      tp.status = "approved";
+      if (state.user.email === tp.userEmail) {
+        state.user.balance += tp.amount;
+      }
+      saveState();
+      renderAll();
+      showToast(`Đã duyệt mã ${tp.code} (+${formatVND(tp.amount)}) vào ví ${tp.userName}!`, "success");
+    }
+
+    function rejectTopup(topupId) {
+      const tp = state.topups.find(t => t.id === topupId);
+      if (!tp || tp.status !== "pending") return;
+      tp.status = "rejected";
+      saveState();
+      renderAll();
+      showToast(`Đã từ chối lệnh nạp ${tp.code}`, "warn");
+    }
+
+    function handleUpFileChange(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      pendingUploadFileName = file.name;
+      document.getElementById("up-file-name").textContent = `Đã chọn: ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const base64 = String(reader.result || "").split(",")[1] || "";
+        pendingUploadFileB64 = base64;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleUpCoverChange(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingUploadCoverDataUrl = String(reader.result || "");
+        const img = document.getElementById("up-cover-preview");
+        img.src = pendingUploadCoverDataUrl;
+        img.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAdminAddProduct(e) {
+      e.preventDefault();
+      const title = document.getElementById("up-title").value.trim();
+      const category = document.getElementById("up-category").value;
+      const price = Math.max(0, Number(document.getElementById("up-price").value || 0));
+      const duration = document.getElementById("up-duration").value.trim();
+      const fileUrl = document.getElementById("up-file-url").value.trim();
+      const videoUrl = document.getElementById("up-video-url").value.trim();
+      const desc = document.getElementById("up-desc").value.trim();
+
+      if (!title || !desc) return;
+
+      const finalFileName = pendingUploadFileName || (fileUrl ? fileUrl.split("/").pop() || "gbao-download.zip" : `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.zip`);
+
+      state.products.unshift({
+        id: "prod-" + Date.now(),
+        title,
+        category,
+        price,
+        duration,
+        desc,
+        cover: pendingUploadCoverDataUrl || DEFAULT_COVER_LOCKET,
+        fileName: finalFileName,
+        fileB64: pendingUploadFileB64 || "",
+        fileUrl: fileUrl || (!pendingUploadFileB64 ? "https://example.com/gbao-store-file" : ""),
+        videoUrl,
+        soldCount: 0,
+        revenue: 0
+      });
+
+      pendingUploadFileB64 = "";
+      pendingUploadFileName = "";
+      pendingUploadCoverDataUrl = "";
+      e.target.reset();
+      document.getElementById("up-file-name").textContent = "Chưa chọn file rời (hoặc điền link bên dưới)";
+      document.getElementById("up-cover-preview").classList.add("hidden");
+
+      saveState();
+      renderAll();
+      showToast(`Đã đăng sản phẩm "${title}" lên GBao Store!`, "success");
+      setAdminSubtab("products");
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+      renderAll();
+      showToast("Đã xóa sản phẩm", "info");
+    }
+
+    function toggleOrderLock(orderId) {
+      const o = state.orders.find(item => item.id === orderId);
+      if (!o) return;
+      if (o.downloaded) {
+        o.downloaded = false;
+        o.revoked = false;
+        showToast(`Đã cấp lại 1 lượt tải mới cho đơn ${o.id}`, "success");
+      } else {
+        o.revoked = !o.revoked;
+        showToast(o.revoked ? `Đã khóa link tải đơn ${o.id}` : `Đã mở lại link tải đơn ${o.id}`, "info");
+      }
+      saveState();
+      renderAll();
+    }
+
+    function renderAdmin() {
+      const pendingTopups = state.topups.filter(t => t.status === "pending");
+      document.getElementById("pending-topup-count").textContent = pendingTopups.length;
+
+      const totalRevenue = state.orders.reduce((sum, o) => sum + Number(o.price || 0), 0);
+      const totalApprovedTopup = state.topups.filter(t => t.status === "approved").reduce((sum, t) => sum + Number(t.amount || 0), 0);
+      const usedLinks = state.orders.filter(o => o.downloaded || o.revoked).length;
+      const openLinks = state.orders.filter(o => !o.downloaded && !o.revoked).length;
+
+      document.getElementById("kpi-revenue").textContent = formatVND(totalRevenue);
+      document.getElementById("kpi-topup-approved").textContent = formatVND(totalApprovedTopup);
+      document.getElementById("kpi-orders").textContent = state.orders.length;
+      document.getElementById("kpi-links").textContent = `${usedLinks} / ${openLinks}`;
+
+      const topupList = document.getElementById("admin-topup-list");
+      if (!state.topups.length) {
+        topupList.innerHTML = `<div class="text-sm text-slate-400">Chưa có lệnh nạp nào.</div>`;
+      } else {
+        topupList.innerHTML = state.topups.map(tp => {
+          const badge = tp.status === "approved"
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-neonlime/20 text-neonlime text-xs font-bold">Đã duyệt</span>`
+            : tp.status === "rejected"
+              ? `<span class="px-2.5 py-0.5 rounded-full bg-neonpink/20 text-neonpink text-xs font-bold">Từ chối</span>`
+              : `<span class="px-2.5 py-0.5 rounded-full bg-neonamber/20 text-neonamber text-xs font-bold">Chờ duyệt</span>`;
+          return `
+            <div class="rounded-xl bg-obsidian/90 border border-white/10 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="font-gaming font-bold text-neonamber">${tp.code}</span>
+                  ${badge}
+                  <span class="text-[11px] text-slate-500">${tp.createdAt}</span>
+                </div>
+                <div class="text-sm font-bold text-white">Số tiền: <span class="text-neonlime">${formatVND(tp.amount)}</span> — Khách: <span class="text-slate-300">${escapeHtml(tp.userName)} (${escapeHtml(tp.userEmail)})</span></div>
+              </div>
+              ${tp.status === "pending" ? `
+                <div class="flex items-center gap-2">
+                  <button onclick="approveTopup('${tp.id}')" class="px-3.5 py-1.5 rounded-xl bg-neonlime text-obsidian text-xs font-extrabold">Duyệt cộng ví</button>
+                  <button onclick="rejectTopup('${tp.id}')" class="px-3.5 py-1.5 rounded-xl bg-neonpink/20 border border-neonpink/40 text-neonpink text-xs font-bold">Hủy</button>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("admin-product-rows").innerHTML = state.products.map(p => `
+        <tr>
+          <td class="py-2.5 px-2 font-semibold text-white">${escapeHtml(p.title)}</td>
+          <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-neoncyan/15 text-neoncyan text-xs font-bold">${escapeHtml(p.category)}</span></td>
+          <td class="py-2.5 px-2 font-bold text-neonlime">${p.price === 0 ? "Miễn phí" : formatVND(p.price)}</td>
+          <td class="py-2.5 px-2">${p.soldCount || 0}</td>
+          <td class="py-2.5 px-2 font-bold text-neoncyan">${formatVND(p.revenue || 0)}</td>
+          <td class="py-2.5 px-2 text-right">
+            <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-neonpink/15 text-neonpink text-xs font-bold hover:bg-neonpink/25">Xóa</button>
+          </td>
+        </tr>
+      `).join("");
+
+      const orderRows = document.getElementById("admin-order-rows");
+      if (!state.orders.length) {
+        orderRows.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-slate-400">Chưa có đơn hàng nào.</td></tr>`;
+      } else {
+        orderRows.innerHTML = state.orders.map(o => {
+          const locked = o.downloaded || o.revoked;
+          return `
+            <tr>
+              <td class="py-2.5 px-2 font-gaming text-xs text-neoncyan">${o.id}</td>
+              <td class="py-2.5 px-2 text-xs">${escapeHtml(o.buyerName)}</td>
+              <td class="py-2.5 px-2 text-xs font-semibold text-white">${escapeHtml(o.productTitle)}</td>
+              <td class="py-2.5 px-2 text-xs font-bold text-neonlime">${formatVND(o.price)}</td>
+              <td class="py-2.5 px-2 text-xs">${locked ? '<span class="text-neonpink font-bold">Đã khóa / Đã dùng</span>' : '<span class="text-neonlime font-bold">Còn 1 lượt tải</span>'}</td>
+              <td class="py-2.5 px-2 text-right">
+                <button onclick="toggleOrderLock('${o.id}')" class="px-2.5 py-1 rounded-lg bg-cardelev border border-white/15 text-xs font-bold hover:border-neoncyan">
+                  ${o.downloaded ? 'Cấp lại 1 lượt' : (o.revoked ? 'Mở khóa' : 'Khóa link')}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
+    function openGuideById(id) {
+      const p = state.products.find(item => item.id === id) || getLocketProduct();
+      openGuideModal(p);
+    }
+
+    function openGuideModal(product) {
+      const modal = document.getElementById("guide-modal");
+      document.getElementById("guide-title").textContent = `Hướng dẫn cài đặt: ${product?.title || "Cert Locket Gold"}`;
+
+      const playerBox = document.getElementById("guide-video-player");
+      const extLink = document.getElementById("guide-video-link");
+      const vUrl = (product?.videoUrl || "").trim();
+
+      if (vUrl) {
+        extLink.href = vUrl;
+        extLink.classList.remove("hidden");
+
+        let embedHtml = "";
+        if (vUrl.includes("youtube.com/watch") || vUrl.includes("youtu.be/")) {
+          const ytId = vUrl.includes("v=")
+            ? vUrl.split("v=")[1].split("&")[0]
+            : vUrl.split("youtu.be/")[1].split("?")[0];
+          embedHtml = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}" allowfullscreen></iframe>`;
+        } else if (/\.(mp4|mov|webm)(\?.*)?$/i.test(vUrl)) {
+          embedHtml = `<video class="w-full h-full" src="${escapeHtml(vUrl)}" controls playsinline></video>`;
+        } else {
+          embedHtml = `
+            <div class="space-y-2 p-4">
+              <div class="text-sm font-bold text-neoncyan">Video hướng dẫn đã được gắn cho file này</div>
+              <a href="${escapeHtml(vUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block neon-btn-cyan px-4 py-2 rounded-xl text-xs">Mở video hướng dẫn ↗</a>
+            </div>
+          `;
+        }
+        playerBox.innerHTML = embedHtml;
+      } else {
+        extLink.classList.add("hidden");
+        playerBox.innerHTML = `
+          <div class="space-y-2 max-w-md">
+            <div class="font-gaming font-bold text-sm text-neoncyan">HƯỚNG DẪN CÀI ĐẶT CHUẨN GBAO STORE</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Làm theo 4 bước bên dưới trên Safari / iPhone. Nếu muốn gắn video riêng cho từng file, hãy dán link video ở ô <span class="text-neonpurple font-semibold">Link Video hướng dẫn</span> trong mục Đăng file mới của Admin.
+            </p>
+          </div>
+        `;
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeGuideModal() {
+      const modal = document.getElementById("guide-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.getElementById("guide-video-player").innerHTML = "";
+    }
+
+    function toggleSupportDrawer() {
+      const d = document.getElementById("support-drawer");
+      const willOpen = d.classList.contains("hidden");
+      d.classList.toggle("hidden", !willOpen);
+      d.classList.toggle("flex", willOpen);
+      if (willOpen) renderChatMessages();
+    }
+
+    function setChatMode(mode) {
+      state.chatMode = mode;
+      document.getElementById("chat-mode-ai").className = mode === "ai"
+        ? "px-3 py-1 rounded-lg text-xs font-bold bg-neoncyan text-obsidian"
+        : "px-3 py-1 rounded-lg text-xs font-bold text-slate-300";
+      document.getElementById("chat-mode-admin").className = mode === "admin"
+        ? "px-3 py-1 rounded-lg text-xs font-bold bg-neonpurple text-white"
+        : "px-3 py-1 rounded-lg text-xs font-bold text-slate-300";
+      saveState();
+      renderChatMessages();
+    }
+
+    function renderChatMessages() {
+      const box = document.getElementById("chat-messages");
+      const list = state.chatMode === "ai" ? state.aiMessages : state.adminMessages;
+      box.innerHTML = list.map(m => {
+        const isUser = m.sender === "user";
+        return `
+          <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[85%] rounded-2xl px-3.5 py-2 leading-relaxed ${isUser ? 'bg-neoncyan text-obsidian font-semibold' : 'bg-cardelev border border-white/10 text-slate-200'}">
+              ${escapeHtml(m.text)}
+            </div>
+          </div>
+        `;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function generateAiReply(userText) {
+      const t = userText.toLowerCase();
+      if (t.includes("locket") || t.includes("cert") || t.includes("cài") || t.includes("dns")) {
+        return "Gói Cert Locket Gold (50.000đ vĩnh viễn) hiện đầy đủ chức năng mới nhất (trừ huy hiệu). Sau khi tải file .mobileconfig trong Kho tải (1 lần), bạn vào Cài đặt → Đã tải về hồ sơ để cài, rồi bật tin cậy chứng nhận tại Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng nhận.";
+      }
+      if (t.includes("qr") || t.includes("nạp") || t.includes("tiền") || t.includes("ví")) {
+        return "Khi bấm Nạp tiền QR, hệ thống cấp mã riêng dạng GBXXXXX cho từng lệnh. Bạn quét mã QR của LE NGUYEN GIA BAO (*******108), chuyển khoản kèm mã đó rồi gửi lệnh để Admin duyệt cộng tiền vào ví ngay trên web.";
+      }
+      if (t.includes("1 lần") || t.includes("link") || t.includes("tải")) {
+        return "Mỗi đơn hàng tại GBao Store chỉ mở tải xuống 1 lần duy nhất trong mục Kho tải (1 lần) để chống chia sẻ lậu. Nếu gặp sự cố khi tải, bạn chuyển sang tab Chat Admin để được hỗ trợ kiểm tra.";
+      }
+      return "Mình đã ghi nhận câu hỏi của bạn! Bạn có thể bấm nút 'HD cài đặt' trên sản phẩm Cert Locket Gold hoặc chuyển sang tab 'Chat Admin' để nhắn trực tiếp với chủ GBao Store nhé.";
+    }
+
+    function handleSendChat(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+
+      if (state.chatMode === "ai") {
+        state.aiMessages.push({ sender: "user", text });
+        state.aiMessages.push({ sender: "ai", text: generateAiReply(text) });
+      } else {
+        state.adminMessages.push({ sender: "user", text });
+        state.adminMessages.push({ sender: "admin", text: "Admin GBao Store đã nhận tin nhắn của bạn và sẽ phản hồi sớm nhất!" });
+      }
+      saveState();
+      renderChatMessages();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function renderAll() {
+      document.getElementById("header-balance").textContent = formatVND(state.user.balance);
+      renderAuthArea();
+      renderProducts();
+      renderVault();
+      renderAdmin();
+      updateTopupMemo();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
